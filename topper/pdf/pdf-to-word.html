@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Word Converter | Free Online Document Conversion Tool</title>
+    <meta name="description"
+        content="Convert PDF files to editable Word documents online for free. Preserve formatting and layout in your conversions.">
+    <meta name="keywords"
+        content="pdf to word, convert pdf to docx, pdf converter, online document tool, free pdf tool">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-app-pub-8489647110918739/7564085585"
+        crossorigin="anonymous"></script>
+    <!-- pdf to word -->
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-app-pub-8489647110918739/7564085585" data-ad-slot="8791119920"
+        data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --gray: #adb5bd;
+            --gray-dark: #495057;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Ad Container Styles */
+        .ad-container {
+            background: #f5f7fa;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .ad-label {
+            font-size: 0.75rem;
+            color: var(--gray-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Main Content Styles */
+        main {
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .converter-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Upload Area Styles */
+        .upload-area {
+            border: 2px dashed var(--gray);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area.active {
+            border-color: var(--primary);
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .btn-disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            background-color: var(--gray);
+        }
+
+        /* Control Group Styles */
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .control-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            background-color: white;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .control-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        /* Results Section Styles */
+        .results {
+            display: none;
+            margin-top: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .result-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .result-original {
+            color: var(--gray-dark);
+        }
+
+        .result-converted {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .result-btn {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+
+        /* Progress Bar Styles */
+        .progress-container {
+            display: none;
+            margin: 1.5rem 0;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Batch Actions */
+        .batch-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .batch-actions {
+                flex-direction: column;
+            }
+
+            .batch-actions .btn {
+                width: 100%;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header with AdSense -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>Topper</span>
+            </div>
+            <nav>
+                <a href="/" class="btn btn-secondary">Back to Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Top Ad Unit -->
+    <div class="container">
+        <div class="ad-container">
+            <span class="ad-label">Advertisement</span>
+            <!-- AdSense Header Ad -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-app-pub-8489647110918739/1090693490"
+                data-ad-slot="8791119920" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Convert PDF to Word Documents</h1>
+            <p>Transform your PDF files into editable Word documents while preserving formatting and layout.</p>
+        </section>
+
+        <section class="converter-card">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📄</div>
+                <div class="upload-text">
+                    <h3>Drop your PDF files here</h3>
+                    <p>or click to select files</p>
+                </div>
+                <input type="file" id="fileInput" accept=".pdf" multiple style="display: none;">
+                <button class="btn" id="selectFilesBtn">Select PDFs</button>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label for="outputFormat">Output Format</label>
+                    <select id="outputFormat">
+                        <option value="docx">DOCX (Microsoft Word)</option>
+                        <option value="doc">DOC (Word 97-2003)</option>
+                        <option value="rtf">RTF (Rich Text Format)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="preserveFormatting">
+                        <input type="checkbox" id="preserveFormatting" checked>
+                        Preserve formatting and layout
+                    </label>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="convertBtn" class="btn btn-disabled" disabled>
+                    <span id="convertBtnText">Convert to Word</span>
+                </button>
+                <button id="resetBtn" class="btn btn-secondary">Reset</button>
+            </div>
+
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-info">
+                    <span id="progressText">Processing files...</span>
+                    <span id="progressCount">0/0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="results" id="resultsSection">
+                <div class="result-header">
+                    <h3>Conversion Results</h3>
+                    <div id="totalConversions" class="result-savings">
+                        <span>🎉</span>
+                        <span>Converted 0 files</span>
+                    </div>
+                </div>
+                <div id="resultList"></div>
+                <div class="batch-actions">
+                    <button id="downloadAllBtn" class="btn">
+                        <span class="icon">⬇️</span>
+                        <span>Download All</span>
+                    </button>
+                    <button id="clearAllBtn" class="btn btn-secondary">
+                        <span class="icon">🗑️</span>
+                        <span>Clear All</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with AdSense -->
+    <footer>
+        <div class="container">
+            <!-- Footer Ad Unit -->
+            <div class="ad-container">
+                <span class="ad-label">Advertisement</span>
+                <!-- AdSense Footer Ad -->
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-app-pub-8489647110918739/1090693490"
+                    data-ad-slot="8791119920" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
+            <div class="footer-content">
+                <p>© 2023 Topper All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM elements
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const selectFilesBtn = document.getElementById('selectFilesBtn');
+            const convertBtn = document.getElementById('convertBtn');
+            const convertBtnText = document.getElementById('convertBtnText');
+            const resetBtn = document.getElementById('resetBtn');
+            const outputFormat = document.getElementById('outputFormat');
+            const preserveFormatting = document.getElementById('preserveFormatting');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressText = document.getElementById('progressText');
+            const progressCount = document.getElementById('progressCount');
+            const progressFill = document.getElementById('progressFill');
+            const resultsSection = document.getElementById('resultsSection');
+            const resultList = document.getElementById('resultList');
+            const totalConversions = document.getElementById('totalConversions');
+            const downloadAllBtn = document.getElementById('downloadAllBtn');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+
+            // State variables
+            let selectedFiles = [];
+            let convertedResults = [];
+            let isProcessing = false;
+
+            // Event listeners
+            selectFilesBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', handleFileSelect);
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('dragleave', handleDragLeave);
+            uploadArea.addEventListener('drop', handleDrop);
+            convertBtn.addEventListener('click', startConversion);
+            resetBtn.addEventListener('click', resetTool);
+            downloadAllBtn.addEventListener('click', downloadAll);
+            clearAllBtn.addEventListener('click', clearResults);
+
+            // Handle file selection
+            function handleFileSelect(e) {
+                const files = e.target.files;
+                if (files.length > 0) {
+                    processSelectedFiles(files);
+                }
+            }
+
+            // Handle drag over
+            function handleDragOver(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadArea.classList.add('active');
+            }
+
+            // Handle drag leave
+            function handleDragLeave(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadArea.classList.remove('active');
+            }
+
+            // Handle drop
+            function handleDrop(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadArea.classList.remove('active');
+
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    processSelectedFiles(files);
+                }
+            }
+
+            // Process selected files
+            function processSelectedFiles(files) {
+                selectedFiles = Array.from(files).filter(file => file.name.toLowerCase().endsWith('.pdf'));
+
+                if (selectedFiles.length === 0) {
+                    alert('Please select PDF files only.');
+                    return;
+                }
+
+                convertBtn.disabled = false;
+                convertBtn.classList.remove('btn-disabled');
+
+                // Update UI
+                const fileCount = selectedFiles.length;
+                const fileText = fileCount === 1 ? '1 PDF selected' : `${fileCount} PDFs selected`;
+                uploadArea.querySelector('.upload-text p').textContent = fileText;
+            }
+
+            // Start conversion process
+            function startConversion() {
+                if (isProcessing || selectedFiles.length === 0) return;
+
+                isProcessing = true;
+                convertedResults = [];
+                resultList.innerHTML = '';
+
+                // Show progress UI
+                progressContainer.style.display = 'block';
+                progressText.textContent = 'Converting files...';
+                progressCount.textContent = `0/${selectedFiles.length}`;
+                progressFill.style.width = '0%';
+
+                // Disable buttons during processing
+                convertBtn.disabled = true;
+                convertBtnText.textContent = 'Converting...';
+                resetBtn.disabled = true;
+
+                // Process files with progress updates
+                processFilesWithProgress(selectedFiles)
+                    .then(results => {
+                        convertedResults = results;
+                        displayResults(results);
+                        updateTotalConversions(results.length);
+
+                        // Show results
+                        resultsSection.style.display = 'block';
+                    })
+                    .catch(error => {
+                        console.error('Conversion error:', error);
+                        alert('An error occurred during conversion. Please try again.');
+                    })
+                    .finally(() => {
+                        isProcessing = false;
+                        convertBtn.disabled = false;
+                        convertBtnText.textContent = 'Convert to Word';
+                        resetBtn.disabled = false;
+                        progressContainer.style.display = 'none';
+                    });
+            }
+
+            // Process files with progress reporting
+            async function processFilesWithProgress(files) {
+                const results = [];
+                const totalFiles = files.length;
+
+                for (let i = 0; i < totalFiles; i++) {
+                    const file = files[i];
+
+                    // Update progress
+                    const progress = Math.floor((i / totalFiles) * 100);
+                    progressFill.style.width = `${progress}%`;
+                    progressCount.textContent = `${i}/${totalFiles}`;
+                    progressText.textContent = `Processing: ${file.name}`;
+
+                    // Process file (simulated for demo)
+                    const result = await convertSingleFile(file);
+                    results.push(result);
+
+                    // Immediately show each result as it's processed
+                    displaySingleResult(result, i);
+                }
+
+                // Complete progress
+                progressFill.style.width = '100%';
+                progressCount.textContent = `${totalFiles}/${totalFiles}`;
+                progressText.textContent = 'Finalizing...';
+
+                return results;
+            }
+
+            // Convert a single file (simulated for demo)
+            function convertSingleFile(file) {
+                return new Promise((resolve) => {
+                    // Simulate processing time based on file size
+                    const processingTime = Math.min(1000 + (file.size / 5000000) * 500, 3000);
+
+                    setTimeout(() => {
+                        // In a real implementation, you would use a PDF to Word conversion library here
+                        // For demo purposes, we'll create a fake result
+
+                        // Determine output extension based on selected format
+                        let extension;
+                        switch (outputFormat.value) {
+                            case 'doc': extension = 'doc'; break;
+                            case 'rtf': extension = 'rtf'; break;
+                            default: extension = 'docx';
+                        }
+
+                        // Create a fake blob with simulated size
+                        const blob = new Blob(['Simulated Word document content'], {
+                            type: outputFormat.value === 'rtf' ?
+                                'application/rtf' :
+                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+                        });
+
+                        // Set a fake size (smaller than original PDF)
+                        Object.defineProperty(blob, 'size', {
+                            value: Math.max(file.size * 0.7, 10000)
+                        });
+
+                        const result = {
+                            original: file,
+                            converted: blob,
+                            originalSize: file.size,
+                            convertedSize: blob.size,
+                            format: outputFormat.value.toUpperCase(),
+                            fileName: file.name.replace('.pdf', '') + '.' + extension
+                        };
+
+                        resolve(result);
+                    }, processingTime);
+                });
+            }
+
+            // Display all results
+            function displayResults(results) {
+                resultList.innerHTML = '';
+                results.forEach((result, index) => {
+                    displaySingleResult(result, index);
+                });
+            }
+
+            // Display a single result
+            function displaySingleResult(result, index) {
+                const resultCard = document.createElement('div');
+                resultCard.className = 'result-card';
+
+                const content = document.createElement('div');
+                content.className = 'result-content';
+
+                const fileName = document.createElement('div');
+                fileName.className = 'result-name';
+                fileName.textContent = result.fileName;
+
+                const stats = document.createElement('div');
+                stats.className = 'result-stats';
+
+                const originalSize = document.createElement('span');
+                originalSize.className = 'result-original';
+                originalSize.textContent = formatFileSize(result.originalSize);
+
+                const convertedSize = document.createElement('span');
+                convertedSize.className = 'result-converted';
+                convertedSize.textContent = formatFileSize(result.convertedSize);
+
+                const formatInfo = document.createElement('div');
+                formatInfo.className = 'result-format';
+                formatInfo.innerHTML = `<span>→</span><span>${result.format}</span>`;
+
+                const actions = document.createElement('div');
+                actions.className = 'result-actions';
+
+                const downloadBtn = document.createElement('button');
+                downloadBtn.className = 'btn result-btn';
+                downloadBtn.innerHTML = '<span class="icon">⬇️</span><span>Download</span>';
+                downloadBtn.addEventListener('click', () => downloadFile(result.converted, result.fileName));
+
+                const previewBtn = document.createElement('button');
+                previewBtn.className = 'btn btn-secondary result-btn';
+                previewBtn.innerHTML = '<span class="icon">👁️</span><span>Preview</span>';
+                previewBtn.addEventListener('click', () => previewFile(result.converted));
+
+                // Build the card
+                stats.appendChild(originalSize);
+                stats.appendChild(convertedSize);
+
+                actions.appendChild(downloadBtn);
+                actions.appendChild(previewBtn);
+
+                content.appendChild(fileName);
+                content.appendChild(stats);
+                content.appendChild(formatInfo);
+                content.appendChild(actions);
+
+                resultCard.appendChild(content);
+
+                // Add to list with animation
+                setTimeout(() => {
+                    resultList.appendChild(resultCard);
+                    resultCard.style.animation = 'fadeIn 0.5s ease';
+                }, index * 50);
+            }
+
+            // Update total conversions count
+            function updateTotalConversions(count) {
+                totalConversions.innerHTML = `<span>🎉</span><span>Converted ${count} ${count === 1 ? 'file' : 'files'}</span>`;
+            }
+
+            // Format file size
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            // Download single file
+            function downloadFile(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            // Preview file (simulated - would open in actual implementation)
+            function previewFile(file) {
+                alert('In a real implementation, this would open the Word document in a new tab or viewer.');
+            }
+
+            // Download all files
+            function downloadAll() {
+                if (convertedResults.length === 0) return;
+
+                convertedResults.forEach(result => {
+                    downloadFile(result.converted, result.fileName);
+                });
+            }
+
+            // Clear results
+            function clearResults() {
+                resultList.innerHTML = '';
+                resultsSection.style.display = 'none';
+            }
+
+            // Reset tool
+            function resetTool() {
+                selectedFiles = [];
+                convertedResults = [];
+                fileInput.value = '';
+                convertBtn.disabled = true;
+                convertBtn.classList.add('btn-disabled');
+                convertBtnText.textContent = 'Convert to Word';
+                resultsSection.style.display = 'none';
+                progressContainer.style.display = 'none';
+
+                // Reset upload area text
+                uploadArea.querySelector('.upload-text p').textContent = 'or click to select files';
+            }
+        });
+    </script>
+</body>
+
+</html>

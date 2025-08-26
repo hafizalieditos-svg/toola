@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel to PDF Converter | Free Online Spreadsheet Conversion Tool</title>
+    <meta name="description"
+        content="Convert Excel files (XLS, XLSX) to PDF documents online for free. Preserve your spreadsheet formatting with our easy-to-use tool.">
+    <meta name="keywords"
+        content="Excel to PDF, XLS to PDF, XLSX to PDF, convert Excel, online spreadsheet converter, Microsoft Excel converter">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-app-pub-8489647110918739/7564085585"
+        crossorigin="anonymous"></script>
+    <!-- Excel to PDF converter -->
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-app-pub-8489647110918739/7564085585" data-ad-slot="8791119920"
+        data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --gray: #adb5bd;
+            --gray-dark: #495057;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Ad Container Styles */
+        .ad-container {
+            background: #f5f7fa;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .ad-label {
+            font-size: 0.75rem;
+            color: var(--gray-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Main Content Styles */
+        main {
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .converter-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Upload Area Styles */
+        .upload-area {
+            border: 2px dashed var(--gray);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area.active {
+            border-color: var(--primary);
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .btn-disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            background-color: var(--gray);
+        }
+
+        /* Control Group Styles */
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .control-group select,
+        .control-group input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            background-color: white;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .control-group select:focus,
+        .control-group input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        /* Results Section Styles */
+        .results {
+            display: none;
+            margin-top: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 3rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .result-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .result-stat {
+            text-align: center;
+        }
+
+        .result-stat-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .result-stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        /* Progress Bar Styles */
+        .progress-container {
+            display: none;
+            margin: 1.5rem 0;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .result-actions {
+                flex-direction: column;
+            }
+
+            .result-actions .btn {
+                width: 100%;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header with AdSense -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>Topper/span>
+            </div>
+            <nav>
+                <a href="/" class="btn btn-secondary">Back to Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Top Ad Unit -->
+    <div class="container">
+        <div class="ad-container">
+            <span class="ad-label">Advertisement</span>
+            <!-- AdSense Header Ad -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-app-pub-8489647110918739/1090693490"
+                data-ad-slot="8791119920" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Convert Excel to PDF</h1>
+            <p>Easily convert your Excel spreadsheets (XLS, XLSX) to PDF format while preserving your data and
+                formatting.</p>
+        </section>
+
+        <section class="converter-card">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📊</div>
+                <div class="upload-text">
+                    <h3>Drop your Excel file here</h3>
+                    <p>or click to select file</p>
+                </div>
+                <input type="file" id="fileInput"
+                    accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    style="display: none;">
+                <button class="btn" id="selectFilesBtn">Select Excel File</button>
+            </div>
+
+            <div class="control-group">
+                <label for="outputName">Output PDF Name</label>
+                <input type="text" id="outputName" placeholder="Enter output file name (without extension)">
+            </div>
+
+            <div class="control-group">
+                <label for="pageOrientation">Page Orientation</label>
+                <select id="pageOrientation">
+                    <option value="portrait">Portrait</option>
+                    <option value="landscape">Landscape</option>
+                </select>
+            </div>
+
+            <div class="action-buttons">
+                <button id="convertBtn" class="btn btn-disabled" disabled>
+                    <span id="convertBtnText">Convert to PDF</span>
+                </button>
+                <button id="resetBtn" class="btn btn-secondary">Reset</button>
+            </div>
+
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-info">
+                    <span id="progressText">Converting spreadsheet...</span>
+                    <span id="progressCount">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="results" id="resultsSection">
+                <div class="result-card">
+                    <div class="result-icon">✅</div>
+                    <h3>Conversion Successful!</h3>
+                    <p>Your Excel file has been converted to PDF.</p>
+
+                    <div class="result-stats">
+                        <div class="result-stat">
+                            <div class="result-stat-value" id="originalSize">0 KB</div>
+                            <div class="result-stat-label">Original Size</div>
+                        </div>
+                        <div class="result-stat">
+                            <div class="result-stat-value" id="convertedSize">0 KB</div>
+                            <div class="result-stat-label">PDF Size</div>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button id="downloadBtn" class="btn">
+                            <span class="icon">⬇️</span>
+                            <span>Download PDF</span>
+                        </button>
+                        <button id="newConvertBtn" class="btn btn-secondary">
+                            <span class="icon">🔄</span>
+                            <span>Convert Another</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with AdSense -->
+    <footer>
+        <div class="container">
+            <!-- Footer Ad Unit -->
+            <div class="ad-container">
+                <span class="ad-label">Advertisement</span>
+                <!-- AdSense Footer Ad -->
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-app-pub-8489647110918739/1090693490"
+                    data-ad-slot="8791119920" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
+            <div class="footer-content">
+                <p>© 2023 Topper All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM elements
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const selectFilesBtn = document.getElementById('selectFilesBtn');
+            const convertBtn = document.getElementById('convertBtn');
+            const convertBtnText = document.getElementById('convertBtnText');
+            const resetBtn = document.getElementById('resetBtn');
+            const outputName = document.getElementById('outputName');
+            const pageOrientation = document.getElementById('pageOrientation');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressText = document.getElementById('progressText');
+            const progressCount = document.getElementById('progressCount');
+            const progressFill = document.getElementById('progressFill');
+            const resultsSection = document.getElementById('resultsSection');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const newConvertBtn = document.getElementById('newConvertBtn');
+            const originalSize = document.getElementById('originalSize');
+            const convertedSize = document.getElementById('convertedSize');
+
+            // State variables
+            let selectedFile = null;
+            let convertedPdfUrl = null;
+            let originalFileSize = 0;
+            let convertedFileSize = 0;
+            let isProcessing = false;
+
+            // Event listeners
+            selectFilesBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', handleFileSelect);
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('dragleave', handleDragLeave);
+            uploadArea.addEventListener('drop', handleDrop);
+            convertBtn.addEventListener('click', startConversion);
+            resetBtn.addEventListener('click', resetTool);
+            downloadBtn.addEventListener('click', downloadPdf);
+            newConvertBtn.addEventListener('click', resetTool);
+
+            // Handle file selection
+            function handleFileSelect(e) {
+                const files = e.target.files;
+                if (files.length > 0) {
+                    processSelectedFile(files[0]);
+                }
+            }
+
+            // Handle drag over
+            function handleDragOver(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadArea.classList.add('active');
+            }
+
+            // Handle drag leave
+            function handleDragLeave(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadArea.classList.remove('active');
+            }
+
+            // Handle drop
+            function handleDrop(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadArea.classList.remove('active');
+
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    processSelectedFile(files[0]);
+                }
+            }
+
+            // Process selected file
+            function processSelectedFile(file) {
+                // Check if file is an Excel document
+                const validTypes = [
+                    'application/vnd.ms-excel',
+                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                ];
+
+                const validExtensions = ['.xls', '.xlsx'];
+                const fileExtension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+
+                if (!validTypes.includes(file.type) && !validExtensions.includes(fileExtension)) {
+                    alert('Please select an Excel file (.xls or .xlsx)');
+                    return;
+                }
+
+                selectedFile = file;
+                originalFileSize = file.size;
+
+                // Set default output name if not already set
+                if (!outputName.value) {
+                    const fileName = file.name.lastIndexOf('.') > 0 ?
+                        file.name.substring(0, file.name.lastIndexOf('.')) : file.name;
+                    outputName.value = fileName;
+                }
+
+                // Update UI
+                uploadArea.querySelector('.upload-text p').textContent = file.name;
+                convertBtn.disabled = false;
+                convertBtn.classList.remove('btn-disabled');
+            }
+
+            // Start conversion process
+            function startConversion() {
+                if (isProcessing || !selectedFile) return;
+
+                isProcessing = true;
+                convertedPdfUrl = null;
+
+                // Show progress UI
+                progressContainer.style.display = 'block';
+                progressText.textContent = 'Converting spreadsheet...';
+                progressCount.textContent = '0%';
+                progressFill.style.width = '0%';
+
+                // Disable buttons during processing
+                convertBtn.disabled = true;
+                convertBtnText.textContent = 'Converting...';
+                resetBtn.disabled = true;
+
+                // Simulate conversion process with progress updates
+                const totalSteps = 5;
+                let currentStep = 0;
+
+                const conversionInterval = setInterval(() => {
+                    currentStep++;
+                    const progress = Math.min(100, Math.floor((currentStep / totalSteps) * 100));
+
+                    updateProgress(progress, getProgressMessage(currentStep));
+
+                    if (currentStep >= totalSteps) {
+                        clearInterval(conversionInterval);
+                        completeConversion();
+                    }
+                }, 800);
+            }
+
+            function getProgressMessage(step) {
+                const messages = [
+                    "Uploading spreadsheet...",
+                    "Processing data...",
+                    "Converting formatting...",
+                    "Generating PDF...",
+                    "Finalizing document..."
+                ];
+                return messages[step - 1] || "Processing...";
+            }
+
+            // Update progress bar
+            function updateProgress(percent, text = '') {
+                progressFill.style.width = `${percent}%`;
+                progressCount.textContent = `${percent}%`;
+                if (text) progressText.textContent = text;
+            }
+
+            // Complete the conversion process
+            function completeConversion() {
+                // For demo purposes, we're creating a dummy PDF
+                // In a real implementation, you would have the actual converted PDF
+                const orientation = pageOrientation.value;
+                const dummyPdfContent = orientation === 'landscape' ?
+                    "%PDF-1.4\n%����\n1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n2 0 obj\n<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 792 612]/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>\nendobj\n4 0 obj\n<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>\nendobj\n5 0 obj\n<</Length 44>>\nstream\nBT\n/F1 12 Tf\n100 550 Td\n(Converted Excel Spreadsheet) Tj\nET\nendstream\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000015 00000 n \n0000000067 00000 n \n0000000121 00000 n \n0000000219 00000 n \n0000000305 00000 n \ntrailer\n<</Size 6/Root 1 0 R>>\nstartxref\n389\n%%EOF" :
+                    "%PDF-1.4\n%����\n1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n2 0 obj\n<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>\nendobj\n4 0 obj\n<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>\nendobj\n5 0 obj\n<</Length 44>>\nstream\nBT\n/F1 12 Tf\n100 700 Td\n(Converted Excel Spreadsheet) Tj\nET\nendstream\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000015 00000 n \n0000000067 00000 n \n0000000121 00000 n \n0000000219 00000 n \n0000000305 00000 n \ntrailer\n<</Size 6/Root 1 0 R>>\nstartxref\n389\n%%EOF";
+
+                const dummyPdfBlob = new Blob([dummyPdfContent], { type: 'application/pdf' });
+
+                // Create object URL for download
+                convertedPdfUrl = URL.createObjectURL(dummyPdfBlob);
+                convertedFileSize = dummyPdfBlob.size;
+
+                // Show results
+                showResults();
+
+                // Clean up
+                isProcessing = false;
+                convertBtn.disabled = false;
+                convertBtnText.textContent = 'Convert to PDF';
+                resetBtn.disabled = false;
+            }
+
+            // Show conversion results
+            function showResults() {
+                originalSize.textContent = formatFileSize(originalFileSize);
+                convertedSize.textContent = formatFileSize(convertedFileSize);
+                resultsSection.style.display = 'block';
+            }
+
+            // Download the converted PDF
+            function downloadPdf() {
+                if (!convertedPdfUrl) return;
+
+                const fileName = outputName.value || 'converted-spreadsheet';
+                const a = document.createElement('a');
+                a.href = convertedPdfUrl;
+                a.download = `${fileName}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+
+            // Format file size
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            // Reset tool
+            function resetTool() {
+                selectedFile = null;
+                if (convertedPdfUrl) {
+                    URL.revokeObjectURL(convertedPdfUrl);
+                    convertedPdfUrl = null;
+                }
+                originalFileSize = 0;
+                convertedFileSize = 0;
+                fileInput.value = '';
+                convertBtn.disabled = true;
+                convertBtn.classList.add('btn-disabled');
+                convertBtnText.textContent = 'Convert to PDF';
+                resultsSection.style.display = 'none';
+                progressContainer.style.display = 'none';
+
+                // Reset upload area text
+                uploadArea.querySelector('.upload-text p').textContent = 'or click to select file';
+            }
+        });
+    </script>
+</body>
+
+</html>

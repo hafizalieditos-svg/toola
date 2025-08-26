@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Resizer | Free Online Image Resizing Tool</title>
+    <meta name="description"
+        content="Resize JPG, PNG, WebP images online for free. Adjust image dimensions while maintaining quality. Fast and easy to use.">
+    <meta name="keywords"
+        content="image resizer, resize images, adjust image size, online image tool, image dimensions">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-app-pub-8489647110918739/7564085585"
+        crossorigin="anonymous"></script>
+    <!-- image resizer -->
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-app-pub-8489647110918739/7564085585" data-ad-slot="8791119920"
+        data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --gray: #adb5bd;
+            --gray-dark: #495057;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Ad Container Styles */
+        .ad-container {
+            background: #f5f7fa;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .ad-label {
+            font-size: 0.75rem;
+            color: var(--gray-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Main Content Styles */
+        main {
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .resizer-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Upload Area Styles */
+        .upload-area {
+            border: 2px dashed var(--gray);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area.active {
+            border-color: var(--primary);
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .btn-disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            background-color: var(--gray);
+        }
+
+        /* Control Group Styles */
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .control-group input[type="number"],
+        .control-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            background-color: white;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .control-group input[type="number"]:focus,
+        .control-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .dimension-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .dimension-controls .control-group {
+            flex: 1;
+        }
+
+        .aspect-ratio-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .aspect-ratio-toggle label {
+            margin-bottom: 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--gray);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Results Section Styles */
+        .results {
+            display: none;
+            margin-top: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-image {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f7fa;
+            overflow: hidden;
+        }
+
+        .result-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .result-content {
+            padding: 1rem;
+        }
+
+        .result-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .result-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .result-original {
+            color: var(--gray-dark);
+        }
+
+        .result-resized {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .result-dimensions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .result-original-dims {
+            color: var(--gray-dark);
+        }
+
+        .result-new-dims {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .result-btn {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+
+        /* Progress Bar Styles */
+        .progress-container {
+            display: none;
+            margin: 1.5rem 0;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Batch Actions */
+        .batch-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .dimension-controls {
+                flex-direction: column;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .batch-actions {
+                flex-direction: column;
+            }
+
+            .batch-actions .btn {
+                width: 100%;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header with AdSense -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>Topper</span>
+            </div>
+            <nav>
+                <a href="/" class="btn btn-secondary">Back to Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Top Ad Unit -->
+    <div class="container">
+        <div class="ad-container">
+            <span class="ad-label">Advertisement</span>
+            <!-- AdSense Header Ad -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-app-pub-8489647110918739/1090693490"
+                data-ad-slot="8791119920" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Resize Your Images Perfectly</h1>
+            <p>Adjust image dimensions for websites, social media, and more while maintaining quality.</p>
+        </section>
+
+        <section class="resizer-card">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📤</div>
+                <div class="upload-text">
+                    <h3>Drop your images here</h3>
+                    <p>or click to select files</p>
+                </div>
+                <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
+                <button class="btn" id="selectFilesBtn">Select Images</button>
+            </div>
+
+            <div class="controls">
+                <div class="aspect-ratio-toggle">
+                    <label for="maintainAspect">Maintain Aspect Ratio</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="maintainAspect" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="dimension-controls">
+                    <div class="control-group">
+                        <label for="resizeWidth">Width (px)</label>
+                        <input type="number" id="resizeWidth" min="1" placeholder="Original width" value="">
+                    </div>
+                    <div class="control-group">
+                        <label for="resizeHeight">Height (px)</label>
+                        <input type="number" id="resizeHeight" min="1" placeholder="Original height" value="">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="resizeMethod">Resize Method</label>
+                    <select id="resizeMethod">
+                        <option value="lanczos3">High Quality (Lanczos3)</option>
+                        <option value="bilinear">Fast (Bilinear)</option>
+                        <option value="nearest">Pixelated (Nearest Neighbor)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="outputFormat">Output Format</label>
+                    <select id="outputFormat">
+                        <option value="original">Original Format</option>
+                        <option value="jpeg">JPEG (Best for photos)</option>
+                        <option value="png">PNG (Best for transparency)</option>
+                        <option value="webp">WebP (Best for web)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="resizeBtn" class="btn btn-disabled" disabled>
+                    <span id="resizeBtnText">Resize Images</span>
+                </button>
+                <button id="resetBtn" class="btn btn-secondary">Reset</button>
+            </div>
+
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-info">
+                    <span id="progressText">Processing images...</span>
+                    <span id="progressCount">0/0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="results" id="resultsSection">
+                <div class="result-header">
+                    <h3>Resizing Results</h3>
+                    <div id="totalResized" class="result-savings">
+                        <span>🎉</span>
+                        <span>Resized 0 images</span>
+                    </div>
+                </div>
+                <div class="result-grid" id="resultGrid"></div>
+                <div class="batch-actions">
+                    <button id="downloadAllBtn" class="btn">
+                        <span class="icon">⬇️</span>
+                        <span>Download All</span>
+                    </button>
+                    <button id="clearAllBtn" class="btn btn-secondary">
+                        <span class="icon">🗑️</span>
+                        <span>Clear All</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with AdSense -->
+    <footer>
+        <div class="container">
+            <!-- Footer Ad Unit -->
+            <div class="ad-container">
+                <span class="ad-label">Advertisement</span>
+                <!-- AdSense Footer Ad -->
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-app-pub-8489647110918739/1090693490"
+                    data-ad-slot="8791119920" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
+            <div class="footer-content">
+                <p>© 2023 Topper All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM elements
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const selectFilesBtn = document.getElementById('selectFilesBtn');
+            const resizeBtn = document.getElementById('resizeBtn');
+            const resizeBtnText = document.getElementById('resizeBtnText');
+            const resetBtn = document.getElementById('resetBtn');
+            const maintainAspect = document.getElementById('maintainAspect');
+            const resizeWidth = document.getElementById('resizeWidth');
+            const resizeHeight = document.getElementById('resizeHeight');
+            const resizeMethod = document.getElementById('resizeMethod');
+            const outputFormat = document.getElementById('outputFormat');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressText = document.getElementById('progressText');
+            const progressCount = document.getElementById('progressCount');
+            const progressFill = document.getElementById('progressFill');
+            const resultsSection = document.getElementById('resultsSection');
+            const resultGrid = document.getElementById('resultGrid');
+            const totalResized = document.getElementById('totalResized');
+            const downloadAllBtn = document.getElementById('downloadAllBtn');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+
+            // State variables
+            let selectedFiles = [];
+            let resizedResults = [];
+            let isProcessing = false;
+            let originalAspectRatio = null;
+
+            // Event listeners
+            selectFilesBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', handleFileSelect);
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('dragleave', handleDragLeave);
+            uploadArea.addEventListener('drop', handleDrop);
+            resizeBtn.addEventListener('click', startResizing);
+            resetBtn.addEventListener('click', resetTool);
+            downloadAllBtn.addEventListener('click', downloadAll);
+            clearAllBtn.addEventListener('click', clearResults);
+            maintainAspect.addEventListener('change', toggleAspectRatio);
+            resizeWidth.addEventListener('input', adjustHeightByAspectRatio);
+            resizeHeight.addEventListener('input', adjustWidthByAspectRatio);
+
+            // Handle file selection
+            function handleFileSelect(e) {
+                const files = e.target.files;
+                if (files.length > 0) {
+                    processSelectedFiles(files);
+                }
+            }
+
+            // Handle drag over
+            function handleDragOver(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadArea.classList.add('active');
+            }
+
+            // Handle drag leave
+            function handleDragLeave(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadArea.classList.remove('active');
+            }
+
+            // Handle drop
+            function handleDrop(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadArea.classList.remove('active');
+
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    processSelectedFiles(files);
+                }
+            }
+
+            // Process selected files
+            function processSelectedFiles(files) {
+                selectedFiles = Array.from(files).filter(file => file.type.startsWith('image/'));
+
+                if (selectedFiles.length === 0) {
+                    return;
+                }
+
+                // Get dimensions from first image to set default values
+                const firstFile = selectedFiles[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        originalAspectRatio = img.width / img.height;
+                        resizeWidth.value = img.width;
+                        resizeHeight.value = img.height;
+                        resizeWidth.placeholder = img.width;
+                        resizeHeight.placeholder = img.height;
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(firstFile);
+
+                resizeBtn.disabled = false;
+                resizeBtn.classList.remove('btn-disabled');
+
+                // Update UI
+                const fileCount = selectedFiles.length;
+                const fileText = fileCount === 1 ? '1 image selected' : `${fileCount} images selected`;
+                uploadArea.querySelector('.upload-text p').textContent = fileText;
+            }
+
+            // Toggle aspect ratio lock
+            function toggleAspectRatio() {
+                if (maintainAspect.checked && selectedFiles.length > 0) {
+                    // When enabling, recalculate height based on current width
+                    adjustHeightByAspectRatio();
+                }
+            }
+
+            // Adjust height based on width change when aspect ratio is locked
+            function adjustHeightByAspectRatio() {
+                if (maintainAspect.checked && originalAspectRatio && resizeWidth.value) {
+                    resizeHeight.value = Math.round(resizeWidth.value / originalAspectRatio);
+                }
+            }
+
+            // Adjust width based on height change when aspect ratio is locked
+            function adjustWidthByAspectRatio() {
+                if (maintainAspect.checked && originalAspectRatio && resizeHeight.value) {
+                    resizeWidth.value = Math.round(resizeHeight.value * originalAspectRatio);
+                }
+            }
+
+            // Start resizing process
+            function startResizing() {
+                if (isProcessing || selectedFiles.length === 0) return;
+
+                const width = parseInt(resizeWidth.value) || parseInt(resizeWidth.placeholder);
+                const height = parseInt(resizeHeight.value) || parseInt(resizeHeight.placeholder);
+
+                if (!width || !height) {
+                    alert('Please enter valid dimensions');
+                    return;
+                }
+
+                isProcessing = true;
+                resizedResults = [];
+                resultGrid.innerHTML = '';
+
+                // Show progress UI
+                progressContainer.style.display = 'block';
+                progressText.textContent = 'Resizing images...';
+                progressCount.textContent = `0/${selectedFiles.length}`;
+                progressFill.style.width = '0%';
+
+                // Disable buttons during processing
+                resizeBtn.disabled = true;
+                resizeBtnText.textContent = 'Resizing...';
+                resetBtn.disabled = true;
+
+                // Process files with progress updates
+                processFilesWithProgress(selectedFiles, width, height)
+                    .then(results => {
+                        resizedResults = results;
+                        displayResults(results);
+                        updateTotalResized(results.length);
+
+                        // Show results
+                        resultsSection.style.display = 'block';
+                    })
+                    .catch(error => {
+                        console.error('Resizing error:', error);
+                        alert('An error occurred during resizing. Please try again.');
+                    })
+                    .finally(() => {
+                        isProcessing = false;
+                        resizeBtn.disabled = false;
+                        resizeBtnText.textContent = 'Resize Images';
+                        resetBtn.disabled = false;
+                        progressContainer.style.display = 'none';
+                    });
+            }
+
+            // Process files with progress reporting
+            async function processFilesWithProgress(files, width, height) {
+                const results = [];
+                const totalFiles = files.length;
+
+                for (let i = 0; i < totalFiles; i++) {
+                    const file = files[i];
+
+                    // Update progress
+                    const progress = Math.floor((i / totalFiles) * 100);
+                    progressFill.style.width = `${progress}%`;
+                    progressCount.textContent = `${i}/${totalFiles}`;
+                    progressText.textContent = `Processing: ${file.name}`;
+
+                    // Process file
+                    const result = await resizeSingleFile(file, width, height);
+                    results.push(result);
+
+                    // Immediately show each result as it's processed
+                    displaySingleResult(result, i);
+                }
+
+                // Complete progress
+                progressFill.style.width = '100%';
+                progressCount.textContent = `${totalFiles}/${totalFiles}`;
+                progressText.textContent = 'Finalizing...';
+
+                return results;
+            }
+
+            // Resize a single file
+            function resizeSingleFile(file, targetWidth, targetHeight) {
+                return new Promise((resolve) => {
+                    // Simulate processing time based on file size
+                    const processingTime = Math.min(500 + (file.size / 5000000) * 300, 1500);
+
+                    setTimeout(() => {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            const img = new Image();
+                            img.onload = function () {
+                                // Get canvas and context
+                                const canvas = document.createElement('canvas');
+                                const ctx = canvas.getContext('2d');
+
+                                // Set canvas dimensions to target size
+                                canvas.width = targetWidth;
+                                canvas.height = targetHeight;
+
+                                // Apply selected resize method
+                                let imageSmoothingQuality = 'high';
+                                switch (resizeMethod.value) {
+                                    case 'bilinear':
+                                        ctx.imageSmoothingEnabled = true;
+                                        imageSmoothingQuality = 'low';
+                                        break;
+                                    case 'nearest':
+                                        ctx.imageSmoothingEnabled = false;
+                                        break;
+                                    default: // lanczos3
+                                        ctx.imageSmoothingEnabled = true;
+                                        imageSmoothingQuality = 'high';
+                                }
+
+                                ctx.imageSmoothingQuality = imageSmoothingQuality;
+
+                                // Draw image on canvas with resizing
+                                ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+                                // Get output format
+                                let mimeType = file.type;
+                                switch (outputFormat.value) {
+                                    case 'jpeg':
+                                        mimeType = 'image/jpeg';
+                                        break;
+                                    case 'png':
+                                        mimeType = 'image/png';
+                                        break;
+                                    case 'webp':
+                                        mimeType = 'image/webp';
+                                        break;
+                                }
+
+                                // Convert to blob with specified format
+                                canvas.toBlob((blob) => {
+                                    const result = {
+                                        original: file,
+                                        resized: blob,
+                                        originalSize: file.size,
+                                        resizedSize: blob.size,
+                                        originalWidth: img.width,
+                                        originalHeight: img.height,
+                                        newWidth: targetWidth,
+                                        newHeight: targetHeight,
+                                        reduction: ((file.size - blob.size) / file.size * 100).toFixed(1)
+                                    };
+                                    resolve(result);
+                                }, mimeType, 0.85);
+                            };
+                            img.src = e.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }, processingTime);
+                });
+            }
+
+            // Display all results
+            function displayResults(results) {
+                resultGrid.innerHTML = '';
+                results.forEach((result, index) => {
+                    displaySingleResult(result, index);
+                });
+            }
+
+            // Display a single result
+            function displaySingleResult(result, index) {
+                const resultCard = document.createElement('div');
+                resultCard.className = 'result-card';
+
+                // Image preview
+                const imageContainer = document.createElement('div');
+                imageContainer.className = 'result-image';
+
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(result.resized);
+                img.alt = result.original.name;
+
+                imageContainer.appendChild(img);
+
+                // Content
+                const content = document.createElement('div');
+                content.className = 'result-content';
+
+                const fileName = document.createElement('div');
+                fileName.className = 'result-name';
+                fileName.textContent = result.original.name;
+
+                const stats = document.createElement('div');
+                stats.className = 'result-stats';
+
+                const originalSize = document.createElement('span');
+                originalSize.className = 'result-original';
+                originalSize.textContent = formatFileSize(result.originalSize);
+
+                const resizedSize = document.createElement('span');
+                resizedSize.className = 'result-resized';
+                resizedSize.textContent = formatFileSize(result.resizedSize);
+
+                const dimensions = document.createElement('div');
+                dimensions.className = 'result-dimensions';
+
+                const originalDims = document.createElement('span');
+                originalDims.className = 'result-original-dims';
+                originalDims.textContent = `${result.originalWidth}×${result.originalHeight}`;
+
+                const newDims = document.createElement('span');
+                newDims.className = 'result-new-dims';
+                newDims.textContent = `${result.newWidth}×${result.newHeight}`;
+
+                const savings = document.createElement('div');
+                savings.className = 'result-savings';
+                savings.innerHTML = `<span>⬇️</span><span>${result.reduction}% smaller</span>`;
+
+                const actions = document.createElement('div');
+                actions.className = 'result-actions';
+
+                const downloadBtn = document.createElement('button');
+                downloadBtn.className = 'btn result-btn';
+                downloadBtn.innerHTML = '<span class="icon">⬇️</span><span>Download</span>';
+                downloadBtn.addEventListener('click', () => downloadImage(result.resized, result.original.name));
+
+                const previewBtn = document.createElement('button');
+                previewBtn.className = 'btn btn-secondary result-btn';
+                previewBtn.innerHTML = '<span class="icon">👁️</span><span>Preview</span>';
+                previewBtn.addEventListener('click', () => previewImage(result.resized));
+
+                // Build the card
+                stats.appendChild(originalSize);
+                stats.appendChild(resizedSize);
+
+                dimensions.appendChild(originalDims);
+                dimensions.appendChild(newDims);
+
+                actions.appendChild(downloadBtn);
+                actions.appendChild(previewBtn);
+
+                content.appendChild(fileName);
+                content.appendChild(stats);
+                content.appendChild(dimensions);
+                content.appendChild(savings);
+                content.appendChild(actions);
+
+                resultCard.appendChild(imageContainer);
+                resultCard.appendChild(content);
+
+                // Add to grid with animation
+                setTimeout(() => {
+                    resultGrid.appendChild(resultCard);
+                    resultCard.style.animation = 'fadeIn 0.5s ease';
+                }, index * 50);
+            }
+
+            // Update total resized count
+            function updateTotalResized(count) {
+                totalResized.innerHTML = `<span>🎉</span><span>Resized ${count} ${count === 1 ? 'image' : 'images'}</span>`;
+            }
+
+            // Format file size
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            // Download single image
+            function downloadImage(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+
+                // Get file extension based on blob type
+                let extension = '.jpg';
+                if (blob.type === 'image/png') extension = '.png';
+                else if (blob.type === 'image/webp') extension = '.webp';
+
+                // Preserve original filename but change extension if needed
+                const originalName = filename.lastIndexOf('.') > 0 ?
+                    filename.substring(0, filename.lastIndexOf('.')) : filename;
+                a.download = `${originalName}-${blob.width}x${blob.height}${extension}`;
+
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            // Preview image
+            function previewImage(file) {
+                const url = URL.createObjectURL(file);
+                window.open(url, '_blank');
+            }
+
+            // Download all images
+            function downloadAll() {
+                if (resizedResults.length === 0) return;
+
+                resizedResults.forEach(result => {
+                    downloadImage(result.resized, result.original.name);
+                });
+            }
+
+            // Clear results
+            function clearResults() {
+                resultGrid.innerHTML = '';
+                resultsSection.style.display = 'none';
+            }
+
+            // Reset tool
+            function resetTool() {
+                selectedFiles = [];
+                resizedResults = [];
+                fileInput.value = '';
+                resizeBtn.disabled = true;
+                resizeBtn.classList.add('btn-disabled');
+                resizeBtnText.textContent = 'Resize Images';
+                resultsSection.style.display = 'none';
+                progressContainer.style.display = 'none';
+                resizeWidth.value = '';
+                resizeHeight.value = '';
+                originalAspectRatio = null;
+
+                // Reset upload area text
+                uploadArea.querySelector('.upload-text p').textContent = 'or click to select files';
+            }
+        });
+    </script>
+</body>
+
+</html>
